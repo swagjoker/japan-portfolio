@@ -17,7 +17,7 @@ Japan Portfolio is a 3-page website that introduces visitors to Japan:
 | **Culture** (`culture.html`) | Kimono, cherry blossom season, castles, old and new Japan, and customs to know |
 | **Food** (`food.html`) | Sushi, ramen, takoyaki, matcha and izakaya |
 
-It's built with HTML, CSS Grid and a small JavaScript file. I built it step by step with an AI coding agent (Claude), giving it one prompt at a time. Every prompt is recorded in [`PROMPT_LOG.md`](PROMPT_LOG.md), and every finished component is described in [`FEATURES.md`](FEATURES.md).
+It's built with HTML, CSS Grid, Google Fonts (Noto Serif JP and Noto Sans JP) and a small JavaScript file. I built it step by step with an AI coding agent (Claude), giving it one prompt at a time. Every prompt is recorded in [`PROMPT_LOG.md`](PROMPT_LOG.md), and every finished component is described in [`FEATURES.md`](FEATURES.md).
 
 ## Getting Started
 
@@ -43,6 +43,7 @@ japan-portfolio/
 - **Three pages** built with semantic HTML (`header`, `nav`, `main`, `section`, `article`, `footer`)
 - **Shared navigation** on every page that stays on one line even on 280px-wide phones
 - **High-contrast color palette:** navy, Japanese-flag red, cream and white
+- **Typography hierarchy:** Noto Serif JP headings and Noto Sans JP body text, a clear size scale from page title to captions, 1.6 line height and paragraphs capped at 65ch
 - **Responsive CSS Grid gallery:** 1 column on phones, 2 on tablets (`min-width: 768px`) and 3 on desktops (`min-width: 1024px`), using `repeat()` and `gap`
 - **Photo cards** with matching heights (`object-fit: cover`), red top borders and shadows
 - **Home page intro** with a large heading and a high-contrast "See the travel ideas" button

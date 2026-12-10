@@ -111,3 +111,27 @@ Without the `if`, click 10 would look for `destinations[10]`, which doesn't exis
 - **README:** Claude created `README.md` with a summary of the project, a **Getting Started** section (how to open the site and what each file is), a full feature list, and credits.
 - **GitHub:** Claude created a new public repository, `swagjoker/japan-portfolio`, and uploaded the whole project: the pages, CSS, JavaScript, photos and the three `.md` files.
 - **Published online:** Claude turned on GitHub Pages for the repository, so the site is live at https://swagjoker.github.io/japan-portfolio/
+
+---
+
+## Prompt 8
+
+> make my Japan site have a clear typography hierarchy across the Home, Culture, and Food pages.use noto serif jp for headings and noto sans jp for body text, with fallback fonts in the shared css, make the page title the largest, section headings smaller, and captions smaller than body text. Start body text at `1rem` with a `1.6` line height, and limit long paragraphs to about `65ch` so they’re easier to read on a wide screen. Check that headings wrap naturally on mobile. Show me the CSS and explain how font choice, size, and line spacing each help the reader.
+
+**What we achieved:**
+
+- **Fonts:** all three pages load Noto Serif JP (bold, for headings, the logo and the featured name) and Noto Sans JP (regular and bold, for body text) from Google Fonts. In `style.css`, each font has fallbacks: headings fall back to `"Hiragino Mincho ProN", Georgia, "Times New Roman", serif`, and body text to `"Hiragino Sans", "Helvetica Neue", Arial, sans-serif`. Buttons got `font-family: inherit` because browsers don't give them the page font by default.
+- **Size scale**, written as a comment at the top of the typography section:
+  - Page title `h1`: 2.25rem on phones, 3.25rem from 768px
+  - Section headings `h2`: 1.75rem
+  - Card titles: 1.25rem
+  - Body text: 1rem with `line-height: 1.6`
+  - Captions and labels (photo credits, footer, "Featured destination"): 0.875rem and 0.8rem
+- **Line length:** `main p` and the customs list items have `max-width: 65ch`.
+- **Headings on mobile:** headings use `line-height: 1.25`, `overflow-wrap: break-word` and `text-wrap: balance`. Claude tested all three pages at 280px, 320px, 390px and 1366px with the real Noto fonts. No heading runs past the screen edge or causes sideways scrolling, and wrapped titles break into even lines ("Travel Ideas / for Japan").
+
+**How each choice helps the reader:**
+
+- **Font choice:** the serif headings, with their thicker and thinner strokes, look different from the plain sans-serif body text, so readers can tell titles from reading text at a glance. Both fonts were designed for Japanese, which fits the topic. The sans-serif body text stays clear at small sizes on screens.
+- **Size:** each level is clearly smaller than the one above it (52px, 28px, 20px, 16px, 14px on desktop). That tells readers what's most important and lets them skim the headings before reading.
+- **Line spacing:** `1.6` gives body text enough space between lines that the eye can find the start of the next line easily. Headings use a tighter `1.25` so a two-line title still reads as one unit. The 65ch limit keeps lines around 65 characters, so the eye doesn't travel too far across a wide screen.
