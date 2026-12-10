@@ -33,6 +33,15 @@ body {
     line-height: 1.6;
     color: #4a4a4a;
     background-color: #faf7f2;
+
+    /* keep the footer at the bottom of the window, even on a short page */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
 }
 
 /* keep long paragraphs to a comfortable reading width */
@@ -113,18 +122,31 @@ nav ul a:hover {
     color: #ff6b6b;
 }
 
+/* the page you're on: underlined, so you always know where you are */
+nav ul a.active {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
 /* ---------- Main content ---------- */
 main {
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
     padding: 40px 20px;
+}
+
+/* Page rhythm: the same 48px gap between every section on every page,
+   instead of each section setting its own margin. */
+main > section + section {
+    margin-top: 48px;
 }
 
 /* Intro: the first thing visitors see.
    Change 1 (font size + spacing): a much larger heading with extra
    empty space around it, so it is the first thing the eye lands on. */
 .intro {
-    margin-bottom: 50px;
     border-left: 6px solid #c8102e;
     padding: 30px 0 30px 24px;
 }
@@ -136,6 +158,13 @@ main {
 .intro p {
     font-size: 1.125rem;       /* intro sentence: a little bigger than body text */
     margin-bottom: 28px;
+}
+
+/* Whatever comes last in the intro (the button on Home, the sentence on
+   Culture and Food) gets no bottom margin, so every intro ends with the
+   same 30px of padding inside the red bar. */
+.intro > :last-child {
+    margin-bottom: 0;
 }
 
 /* Change 2 (contrast): the only solid red element on the screen,
@@ -160,7 +189,6 @@ main {
     border: 2px solid #1f2a44;
     border-radius: 8px;
     padding: 24px;
-    margin-bottom: 30px;
 }
 
 .featured-label {
@@ -213,7 +241,6 @@ button.button {
     display: grid;
     grid-template-columns: 1fr;   /* phones: 1 column */
     gap: 24px;                    /* space between rows and columns */
-    margin-bottom: 40px;
 }
 
 .item {
@@ -261,7 +288,6 @@ button.button {
 
 /* ---------- Photo credits ---------- */
 .credits {
-    margin-top: 40px;
     font-size: 0.875rem;       /* captions: smaller than body text */
     line-height: 1.5;
 }
@@ -273,6 +299,11 @@ button.button {
 
 .credits ul {
     padding-left: 20px;
+}
+
+/* match the site's colors instead of the browser's default blue */
+.credits a {
+    color: #1f2a44;
 }
 
 /* ---------- Footer ---------- */
