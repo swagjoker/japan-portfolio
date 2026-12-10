@@ -41,7 +41,8 @@ japan-portfolio/
 ## Full Feature List
 
 - **Three pages** built with semantic HTML (`header`, `nav`, `main`, `section`, `article`, `footer`)
-- **Shared navigation** on every page that stays on one line even on 280px-wide phones
+- **Shared navigation** on every page that underlines the current page and stays on one line even on 280px-wide phones
+- **Consistent spacing** on all three pages: every section is 48px apart, set by one shared CSS rule
 - **High-contrast color palette:** navy, Japanese-flag red, cream and white
 - **Typography hierarchy:** Noto Serif JP headings and Noto Sans JP body text, a clear size scale from page title to captions, 1.6 line height and paragraphs capped at 65ch
 - **Responsive CSS Grid gallery:** 1 column on phones, 2 on tablets (`min-width: 768px`) and 3 on desktops (`min-width: 1024px`), using `repeat()` and `gap`

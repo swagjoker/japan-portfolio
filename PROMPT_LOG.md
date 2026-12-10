@@ -135,3 +135,28 @@ Without the `if`, click 10 would look for `destinations[10]`, which doesn't exis
 - **Font choice:** the serif headings, with their thicker and thinner strokes, look different from the plain sans-serif body text, so readers can tell titles from reading text at a glance. Both fonts were designed for Japanese, which fits the topic. The sans-serif body text stays clear at small sizes on screens.
 - **Size:** each level is clearly smaller than the one above it (52px, 28px, 20px, 16px, 14px on desktop). That tells readers what's most important and lets them skim the headings before reading.
 - **Line spacing:** `1.6` gives body text enough space between lines that the eye can find the start of the next line easily. Headings use a tighter `1.25` so a two-line title still reads as one unit. The 65ch limit keeps lines around 65 characters, so the eye doesn't travel too far across a wide screen.
+
+---
+
+## Prompt 9
+
+> I like how the homepage turned out, but when I click over to Culture or Food, those pages feel a little unfinished. Can you use the homepage as a reference and make the spacing, margins, and alignment feel more consistent across all three pages? I also noticed the menu looks the same on every page, so could you underline the link for whichever page I’m on? Check how it all looks on a phone too, and walk me through a couple of the changes so I can explain why I made them.
+
+**What we achieved:** Claude measured the space between every section on all three pages and found two problems:
+
+- The intro text on Culture and Food had 58px of empty space under it inside the red bar, but Home had 30px. The intro paragraph's bottom margin was meant to make room for Home's button, and the other pages have no button.
+- The gaps between sections were 50px, 30px or 40px, because each section set its own margin.
+
+**Changes:**
+
+1. **One spacing rule for every page:** `main > section + section { margin-top: 48px; }`. Each section's separate margin was removed, so every section is now 48px apart on all three pages.
+2. **Even intro boxes:** `.intro > :last-child { margin-bottom: 0; }`. Whatever ends the intro (the button on Home, the sentence on Culture and Food) gets no extra space, so every intro has the same 30px at the bottom.
+3. **Current-page underline:** each page's own link has `class="active"` and `aria-current="page"`. The CSS underlines it with a 2px line set 6px below the text.
+4. **Small polish:** the footer stays at the bottom of the window even on a short page (`body` is a flex column, and `main` has `flex: 1`). The photo credit links use the site's navy instead of the browser's default blue.
+
+Claude rechecked all three pages at 1366px, 390px and 280px. The spacing measures the same on every page, the right link is underlined on each one, the menu stays on one line, and nothing scrolls sideways.
+
+**Why these changes help:**
+
+- **Shared spacing rule:** when every page uses the same spacing, the site feels like one designed thing instead of three separate pages. Putting the rule in one place also means one number controls the gaps on every page.
+- **Underlined current page:** visitors can see which page they're on without reading the heading. The underline uses the same color as the other links, so it marks the current page without pulling attention from the content. `aria-current="page"` also tells screen readers which page is active.

@@ -16,3 +16,6 @@ Each finished component, with a short description of how it works.
 - [x] **Photo credits.** Each page lists the title, photographer and license of its own photos, linked to the photo's Wikimedia Commons page.
 - [x] **Published online.** Hosted with GitHub Pages at https://swagjoker.github.io/japan-portfolio/
 - [x] **Typography hierarchy.** Noto Serif JP for headings and Noto Sans JP for body text, with fallback fonts. The sizes step down from the page title (3.25rem on desktop, 2.25rem on phones) to section headings (1.75rem), card titles (1.25rem), body text (1rem, line height 1.6) and captions (0.875rem). Paragraphs are capped at 65ch wide, and headings use `text-wrap: balance` so they wrap evenly on phones.
+- [x] **Consistent page spacing.** One rule, `main > section + section { margin-top: 48px; }`, spaces the sections on all three pages, and `.intro > :last-child { margin-bottom: 0; }` makes every intro box end the same way.
+- [x] **Current page in the menu.** The link for the page you're on has `class="active"` and `aria-current="page"`, and is underlined.
+- [x] **Footer stays at the bottom.** `body` is a flex column and `main` has `flex: 1`, so the footer sits at the bottom of the window even on a short page.
