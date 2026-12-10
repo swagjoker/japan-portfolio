@@ -1,0 +1,265 @@
+/* Japan Portfolio - main stylesheet */
+
+/* ---------- Colors ----------
+   Navy   #1f2a44  header, footer and headings
+   Red    #c8102e  accent (the red of the Japanese flag)
+   Cream  #faf7f2  page background
+   White  #ffffff  cards and text on navy
+   Gray   #4a4a4a  body text
+   Each text/background pair has strong contrast so it is easy to read. */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    color: #4a4a4a;
+    background-color: #faf7f2;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+h1,
+h2 {
+    color: #1f2a44;
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+    background-color: #1f2a44;
+    padding: 20px;
+}
+
+nav {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+nav li {
+    display: inline-block;
+    margin-right: 20px;
+}
+
+/* The last link doesn't need space after it. Without this, the extra
+   20px made "Food" wrap onto its own line on very narrow phones. */
+nav li:last-child {
+    margin-right: 0;
+}
+
+nav ul a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+nav ul a:hover {
+    color: #ff6b6b;
+}
+
+/* ---------- Main content ---------- */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Intro: the first thing visitors see.
+   Change 1 (font size + spacing): a much larger heading with extra
+   empty space around it, so it is the first thing the eye lands on. */
+.intro {
+    margin-bottom: 50px;
+    border-left: 6px solid #c8102e;
+    padding: 30px 0 30px 24px;
+}
+
+.intro h1 {
+    font-size: 2.4rem;         /* phones */
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
+
+.intro p {
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin-bottom: 28px;
+}
+
+/* Change 2 (contrast): the only solid red element on the screen,
+   with white text, so visitors know where to click next. */
+.button {
+    display: inline-block;
+    background-color: #c8102e;
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 6px;
+}
+
+.button:hover {
+    background-color: #9e0c24;
+}
+
+/* ---------- Featured destination box (home page) ---------- */
+.featured-box {
+    background-color: #ffffff;
+    border: 2px solid #1f2a44;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 30px;
+}
+
+.featured-label {
+    color: #c8102e;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.featured-name {
+    color: #1f2a44;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+/* the card that matches the featured destination */
+.item.featured {
+    outline: 4px solid #c8102e;
+    outline-offset: 4px;
+}
+
+/* navy instead of red, so the red "See the travel ideas" button
+   stays the main thing to click on the first screen */
+.featured-box .button {
+    background-color: #1f2a44;
+}
+
+.featured-box .button:hover {
+    background-color: #33416a;
+}
+
+/* the button is a <button>, so remove the browser's default border */
+button.button {
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* ---------- CSS Grid gallery ----------
+   GRID CONTAINER: <section class="gallery">
+   GRID ITEMS:     each <article class="item"> directly inside it
+
+   Mobile first: phones get one column. The min-width media
+   queries at the bottom of this file add more columns on
+   bigger screens. */
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr;   /* phones: 1 column */
+    gap: 24px;                    /* space between rows and columns */
+    margin-bottom: 40px;
+}
+
+.item {
+    background-color: #ffffff;
+    border-top: 5px solid #c8102e;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(31, 42, 68, 0.15);
+}
+
+.item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.item h2 {
+    font-size: 1.2rem;
+    margin: 15px 15px 5px;
+}
+
+.item p {
+    margin: 0 15px 20px;
+}
+
+/* ---------- Customs list (Culture page) ---------- */
+.customs {
+    background-color: #1f2a44;
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.customs h2 {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.customs ul {
+    padding-left: 20px;
+}
+
+.customs li {
+    margin-bottom: 8px;
+}
+
+/* ---------- Photo credits ---------- */
+.credits {
+    margin-top: 40px;
+    font-size: 0.85rem;
+}
+
+.credits h2 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.credits ul {
+    padding-left: 20px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background-color: #1f2a44;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ---------- Tablets: 768px and wider ---------- */
+@media (min-width: 768px) {
+    .intro h1 {
+        font-size: 3.4rem;     /* bigger heading on tablets and desktops */
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);   /* 2 equal columns */
+    }
+}
+
+/* ---------- Desktops: 1024px and wider ---------- */
+@media (min-width: 1024px) {
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);   /* 3 equal columns */
+    }
+}
