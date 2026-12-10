@@ -14,11 +14,31 @@
     box-sizing: border-box;
 }
 
+/* ---------- Typography ----------
+   Fonts
+     Headings: Noto Serif JP, a serif with strokes like brush lettering
+     Body:     Noto Sans JP, a clean sans-serif that is easy to read
+     Each list ends with fallback fonts in case the web font doesn't load.
+
+   Size scale (largest to smallest)
+     Page title (h1)       2.25rem phones, 3.25rem tablets and desktops
+     Section heading (h2)  1.75rem
+     Card title            1.25rem
+     Body text             1rem with 1.6 line height
+     Captions and labels   0.875rem and smaller */
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Noto Sans JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
     line-height: 1.6;
     color: #4a4a4a;
     background-color: #faf7f2;
+}
+
+/* keep long paragraphs to a comfortable reading width */
+main p,
+.customs li {
+    max-width: 65ch;
 }
 
 img {
@@ -27,8 +47,28 @@ img {
 }
 
 h1,
+h2,
+.logo,
+.featured-name {
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, "Times New Roman", serif;
+    font-weight: 700;
+}
+
+h1,
 h2 {
     color: #1f2a44;
+    line-height: 1.25;            /* tighter than body text so heading lines stay together */
+    overflow-wrap: break-word;    /* a very long word can't push past the screen edge */
+    text-wrap: balance;           /* wrapped lines come out about the same length */
+}
+
+h1 {
+    font-size: 2.25rem;           /* page title: phones */
+}
+
+h2 {
+    font-size: 1.75rem;           /* section headings */
+    margin-bottom: 12px;
 }
 
 /* ---------- Header and navigation ---------- */
@@ -45,7 +85,6 @@ nav {
 .logo {
     color: #ffffff;
     font-size: 1.5rem;
-    font-weight: bold;
     text-decoration: none;
 }
 
@@ -91,14 +130,11 @@ main {
 }
 
 .intro h1 {
-    font-size: 2.4rem;         /* phones */
-    line-height: 1.15;
     margin-bottom: 16px;
 }
 
 .intro p {
-    font-size: 1.15rem;
-    max-width: 600px;
+    font-size: 1.125rem;       /* intro sentence: a little bigger than body text */
     margin-bottom: 28px;
 }
 
@@ -131,14 +167,14 @@ main {
     color: #c8102e;
     font-weight: bold;
     text-transform: uppercase;
-    font-size: 0.85rem;
+    font-size: 0.8rem;         /* label: caption size */
     letter-spacing: 1px;
 }
 
 .featured-name {
     color: #1f2a44;
-    font-size: 1.6rem;
-    font-weight: bold;
+    font-size: 1.5rem;
+    line-height: 1.3;
     margin-bottom: 16px;
 }
 
@@ -161,6 +197,7 @@ main {
 /* the button is a <button>, so remove the browser's default border */
 button.button {
     border: none;
+    font-family: inherit;      /* buttons don't use the page font unless told to */
     font-size: 1rem;
     cursor: pointer;
 }
@@ -194,7 +231,7 @@ button.button {
 }
 
 .item h2 {
-    font-size: 1.2rem;
+    font-size: 1.25rem;        /* card titles: smaller than section headings */
     margin: 15px 15px 5px;
 }
 
@@ -212,7 +249,6 @@ button.button {
 
 .customs h2 {
     color: #ffffff;
-    margin-bottom: 15px;
 }
 
 .customs ul {
@@ -226,11 +262,12 @@ button.button {
 /* ---------- Photo credits ---------- */
 .credits {
     margin-top: 40px;
-    font-size: 0.85rem;
+    font-size: 0.875rem;       /* captions: smaller than body text */
+    line-height: 1.5;
 }
 
 .credits h2 {
-    font-size: 1.1rem;
+    font-size: 1.25rem;
     margin-bottom: 8px;
 }
 
@@ -244,12 +281,13 @@ footer {
     color: #ffffff;
     text-align: center;
     padding: 20px;
+    font-size: 0.875rem;
 }
 
 /* ---------- Tablets: 768px and wider ---------- */
 @media (min-width: 768px) {
-    .intro h1 {
-        font-size: 3.4rem;     /* bigger heading on tablets and desktops */
+    h1 {
+        font-size: 3.25rem;    /* page title: tablets and desktops */
     }
 
     .gallery {
